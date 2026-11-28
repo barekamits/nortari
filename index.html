@@ -18,7 +18,7 @@
       src: url('fonts/Vrdznagir.woff2') format('woff2'),
            url('fonts/Vrdznagir.woff')  format('woff'),
            url('fonts/Vrdznagir.ttf')   format('truetype'),
-           url('Vrdznagir.otf')   format('opentype');
+           url('fonts/Vrdznagir.otf')   format('opentype');
       font-weight: 400;
       font-style: normal;
       font-display: swap;
@@ -778,6 +778,86 @@
       .reg-msg.hide { animation: none; opacity: 0; visibility: hidden; }
       .reg-msg .arrow { animation: none; }
     }
+
+    /* =========================================================
+       ՌԵՍՊՈՆՍԻՎ — մոբայլի սյուն + չափեր սյան լայնությամբ
+       (պետք է մնա ամենավերջում, որ գերակայի)
+       ========================================================= */
+    html { background-color: #3b0a08; }
+
+    .section {
+      width: min(100%, calc(100svh * 0.5813));
+      margin-left: auto;
+      margin-right: auto;
+      container-type: inline-size;
+      /* ուղղահայաց թողնում է դուրս ցցվել (ճյուղերի անցումը), կողքերից կտրում է */
+      clip-path: inset(-100vh 0 -100vh 0);
+    }
+    .ticker { width: 100%; }
+
+    /* ---------- բաժին 1 ---------- */
+    .content { width: 88%; }
+    .title {
+      font-size: 5.2cqw;
+      white-space: normal;
+      text-wrap: balance;
+    }
+    .text {
+      max-width: 100%;
+      font-size: 4.1cqw;
+      line-height: 1.5;
+    }
+    .text p + p { margin-top: 4cqw; }
+    .divider { margin: 5cqw 0; }
+
+    .gift { left: -15%; width: 105%; }
+    .date { right: 24%; bottom: 18%; }
+    .date-number { font-size: 23cqw; }
+    .num-5 { transform: translateY(5cqw); margin-left: -3cqw; }
+    .date-month { font-size: 5.6cqw; margin-top: 3.5cqw; }
+
+    /* ---------- բաժին 2 ---------- */
+    .location .loc-title { font-size: 11cqw; white-space: normal; }
+    .loc-bottom { padding: 0 6%; }
+    .map-btn { font-size: 5cqw; padding: 4cqw 10cqw; border-radius: 3.5cqw; }
+    .venue   { font-size: 5cqw; margin-top: 5cqw; }
+    .address { font-size: 4.6cqw; margin-top: 1.5cqw; }
+
+    /* ---------- բաժին 3 ---------- */
+    .event .time  { font-size: 10.5cqw; }
+    .event .label { font-size: 5.6cqw; margin-top: 1.5cqw; }
+
+    /* ---------- բաժին 5 — հարցաթերթ ---------- */
+    .form-wrap {
+      width: 100%;
+      padding: 24cqw 7cqw 30cqw;
+    }
+    .form-title {
+      font-size: 10.5cqw;
+      margin-bottom: 9cqw;
+      white-space: normal;
+    }
+    .field { margin-bottom: 8cqw; }
+    .field-label {
+      font-size: clamp(16px, 5.2cqw, 26px);
+      margin-bottom: 4cqw;
+    }
+    .text-input {
+      font-size: clamp(15px, 4.6cqw, 22px);
+      padding: 4cqw 5cqw;
+    }
+    .choice {
+      font-size: clamp(15px, 4.6cqw, 22px);
+      gap: 4cqw;
+      margin-bottom: 3cqw;
+    }
+    .choice input { width: 6.4cqw; height: 6.4cqw; min-width: 22px; min-height: 22px; }
+    .submit-btn {
+      font-size: clamp(18px, 5.4cqw, 28px);
+      padding: 4cqw 5cqw;
+    }
+    .form-note  { font-size: clamp(14px, 4.2cqw, 18px); }
+    .thanks     { font-size: clamp(24px, 7.5cqw, 40px); }
   </style>
 </head>
 <body>
