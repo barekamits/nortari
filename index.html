@@ -12,13 +12,14 @@
        ՎՐՁՆԱԳԻՐ ՖՈՆՏ
        Ֆայլը դիր fonts/ պանակում։ Անունները պետք է համապատասխանեն։
        Եթե ունես միայն .ttf, ջնջիր woff2/woff տողերը և թող միայն ttf-ը։
+       Եթե ֆայլերը չկան, ավտոմատ կօգտագործվի Noto Serif Armenian-ը։
        ========================================================= */
     @font-face {
       font-family: 'Vrdznagir';
       src: url('fonts/Vrdznagir.woff2') format('woff2'),
            url('fonts/Vrdznagir.woff')  format('woff'),
            url('fonts/Vrdznagir.ttf')   format('truetype'),
-           url('fonts/Vrdznagir.otf')   format('opentype');
+           url('Vrdznagir.otf')   format('opentype');
       font-weight: 400;
       font-style: normal;
       font-display: swap;
@@ -34,35 +35,57 @@
       font-display: swap;
     }
 
-    /* Ամբողջ էջի հիմնական ֆոնտը */
+    /* =========================================================
+       ՄԱՍՇՏԱԲԻ ՀԻՄՔ
+       --w : մոբայլի սյան լայնությունը (համամասնություն 744:1280)
+       --u : սյան լայնության 1%-ը (փոխարինում է cqw-ին, աշխատում է
+             բոլոր բրաուզերներում, նաև հին սարքերում)
+       Սյան լայնությունը երբեք 320px-ից փոքր չի դառնում, ուստի կարճ
+       էկրաններին (հորիզոնական դիրք) տեքստը չի մանրանում, այլ
+       էջը պարզապես scroll է լինում։
+       ========================================================= */
+    :root {
+      --vh: 1vh;
+      --w: max(320px, min(100vw, calc(var(--vh) * 58.125)));
+      --u: calc(var(--w) / 100);
+      --h: calc(var(--w) / 0.58125);
+    }
+    @supports (height: 100svh) {
+      :root { --vh: 1svh; }
+    }
+
     html, body {
       margin: 0;
       background-color: #3b0a08;
       font-family: 'Vrdznagir', 'Noto Serif Armenian', serif;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
     }
-    html { overflow-x: hidden; }
+    html { overflow-x: hidden; scroll-behavior: smooth; }
     body { overflow-x: clip; }
-    html { scroll-behavior: smooth; }
 
     /* ---------- բաժինների ընդհանուր ոճ ---------- */
     .section {
       position: relative;
-      width: 100%;
-      height: 100vh;
-      height: 100svh;
+      width: var(--w);
+      height: var(--h);
+      margin-left: auto;
+      margin-right: auto;
       overflow: hidden;
       background-color: #3b0a08;
+      /* ուղղահայաց թողնում է դուրս ցցվել (ճյուղերի անցումը), կողքերից կտրում է */
+      clip-path: inset(-100vh 0 -100vh 0);
     }
 
     .hero { overflow: visible; z-index: 5; }
     .location { overflow: visible; z-index: 4; }
     .schedule { z-index: 1; margin-top: 0; }
 
-    /* ---------- կենտրոնական տեքստ ---------- */
+    /* ---------- բաժին 1 ---------- */
     .content {
       position: relative;
       z-index: 2;
-      width: min(560px, 88vw);
+      width: 88%;
       height: 100%;
       margin: 0 auto;
       display: flex;
@@ -70,7 +93,7 @@
       align-items: center;
       text-align: center;
       color: #f3e6cf;
-      padding-top: 13vh;
+      padding-top: calc(var(--u) * 22.4);
       box-sizing: border-box;
     }
 
@@ -78,10 +101,11 @@
       margin: 0;
       font-family: 'Vrdznagir', 'Noto Serif Armenian', serif;
       font-weight: 400;
-      font-size: clamp(28px, 4.5vw, 48px);
+      font-size: calc(var(--u) * 5.2);
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      white-space: nowrap;
+      white-space: normal;
+      text-wrap: balance;
       line-height: 1.05;
     }
 
@@ -98,7 +122,7 @@
     .divider {
       width: 120px;
       height: 1px;
-      margin: clamp(18px, 3.5vh, 34px) 0;
+      margin: calc(var(--u) * 5) 0;
       background: linear-gradient(90deg, transparent, #d9b97a, transparent);
       position: relative;
     }
@@ -114,18 +138,18 @@
     }
 
     .text {
-      max-width: 500px;
+      max-width: 100%;
       font-family: 'Vrdznagir', 'Noto Serif Armenian', serif;
       font-weight: 400;
-      font-size: clamp(20px, 2.6vw, 30px);
-      line-height: 1.55;
+      font-size: calc(var(--u) * 4.1);
+      line-height: 1.5;
       color: #ecd9c0;
     }
     .text p {
       margin: 0;
       text-wrap: balance;
     }
-    .text p + p { margin-top: clamp(16px, 3vh, 28px); }
+    .text p + p { margin-top: calc(var(--u) * 4); }
 
     /* ---------- նկարներ և տեքստ ---------- */
     .deco {
@@ -136,15 +160,15 @@
 
     .gift {
       left: -15%;
-      bottom: -5vh;
-      width: min(105vw, 450px);
+      bottom: -5%;
+      width: 105%;
       height: auto;
       z-index: 3;
     }
 
     .date {
-      right: 24vw;
-      bottom: 18vh;
+      right: 24%;
+      bottom: 18%;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -154,7 +178,7 @@
 
     .date-number {
       font-family: 'Vrdznagir', 'Noto Serif Armenian', serif;
-      font-size: clamp(90px, 15vw, 160px);
+      font-size: calc(var(--u) * 23);
       line-height: 0.7;
       font-weight: 400;
       text-shadow: 0 0 25px rgba(244, 232, 214, 0.15);
@@ -164,16 +188,16 @@
 
     .num-5 {
       display: inline-block;
-      transform: translateY(20px);
-      margin-left: -15px;
+      transform: translateY(calc(var(--u) * 5));
+      margin-left: calc(var(--u) * -3);
     }
 
     .date-month {
       font-family: 'Vrdznagir', 'Noto Serif Armenian', serif;
-      font-size: clamp(22px, 3.2vw, 34px);
+      font-size: calc(var(--u) * 5.6);
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      margin-top: 15px;
+      margin-top: calc(var(--u) * 3.5);
       margin-left: 0.18em;
       font-weight: 400;
     }
@@ -229,17 +253,17 @@
     .location .loc-title {
       position: absolute;
       left: 0; right: 0;
-      top: 20vh;
+      top: 20%;
       z-index: 2;
       margin: 0;
       text-align: center;
       color: #f6ead6;
       font-family: 'Vrdznagir', 'Noto Serif Armenian', serif;
       font-weight: 400;
-      font-size: clamp(38px, 8vw, 68px);
+      font-size: calc(var(--u) * 11);
       letter-spacing: 0.02em;
       text-transform: uppercase;
-      white-space: nowrap;
+      white-space: normal;
       line-height: 1.05;
     }
     .location .loc-title .drop {
@@ -255,25 +279,25 @@
     .loc-bottom {
       position: absolute;
       left: 0; right: 0;
-      bottom: 11vh;
+      bottom: 11%;
       z-index: 5;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 0 5vw;
+      padding: 0 6%;
       box-sizing: border-box;
     }
 
     .map-btn {
       display: inline-block;
-      padding: 16px 44px;
-      border-radius: 14px;
+      padding: calc(var(--u) * 4) calc(var(--u) * 10);
+      border-radius: calc(var(--u) * 3.5);
       background: #f7ecd9;
       color: #4a1512;
       font-family: 'Vrdznagir', 'Noto Serif Armenian', serif;
       font-weight: 400;
-      font-size: clamp(20px, 2.8vw, 28px);
+      font-size: calc(var(--u) * 5);
       letter-spacing: 0.03em;
       text-transform: uppercase;
       text-decoration: none;
@@ -286,19 +310,19 @@
     }
 
     .venue {
-      margin: clamp(18px, 3.5vh, 32px) 0 0;
+      margin: calc(var(--u) * 5) 0 0;
       font-family: 'Vrdznagir', 'Noto Serif Armenian', serif;
       font-weight: 400;
-      font-size: clamp(22px, 3.2vw, 32px);
+      font-size: calc(var(--u) * 5);
       letter-spacing: 0.02em;
       text-transform: uppercase;
       color: #fbf1df;
     }
     .address {
-      margin: 6px 0 0;
+      margin: calc(var(--u) * 1.5) 0 0;
       font-family: 'Vrdznagir', 'Noto Serif Armenian', serif;
       font-weight: 400;
-      font-size: clamp(20px, 3vw, 30px);
+      font-size: calc(var(--u) * 4.6);
       color: #f3e3c9;
     }
 
@@ -334,17 +358,17 @@
       display: block;
       font-family: 'Vrdznagir', 'Noto Serif Armenian', serif;
       font-weight: 400;
-      font-size: clamp(40px, 8vw, 64px);
+      font-size: calc(var(--u) * 10.5);
       letter-spacing: 0.04em;
       line-height: 1;
     }
     .event .label {
       display: block;
-      margin: 6px auto 0;
+      margin: calc(var(--u) * 1.5) auto 0;
       max-width: 14em;
       font-family: 'Vrdznagir', 'Noto Serif Armenian', serif;
       font-weight: 400;
-      font-size: clamp(22px, 4vw, 32px);
+      font-size: calc(var(--u) * 5.6);
       line-height: 1.2;
       text-wrap: balance;
     }
@@ -385,19 +409,14 @@
     .tree-section {
       z-index: 3;
       overflow: visible;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       background-color: #4a0008;
       background-image: radial-gradient(ellipse at 50% 30%, #5a0610 0%, #4a0008 60%, #3d0006 100%);
     }
 
     .stage {
       position: relative;
-      width: min(100vw, calc(100vh * 0.5813));
-      width: min(100vw, calc(100svh * 0.5813));
-      aspect-ratio: 744 / 1280;
-      container-type: inline-size;
+      width: 100%;
+      height: 100%;
     }
 
     .tree {
@@ -465,16 +484,23 @@
       width: 39.6%;
       height: 5.6%;
       z-index: 3;
-      padding: 0;
+      padding: 0 2%;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.05;
       border: 0;
       border-radius: 999px;
       background: #f7ecd9;
       color: #7a1218;
       font-family: 'Vrdznagir', 'Noto Serif Armenian', serif;
       font-weight: 400;
-      font-size: 4.4cqw;
+      font-size: max(13px, calc(var(--u) * 4.4));
       cursor: pointer;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      -webkit-tap-highlight-color: transparent;
     }
     .tree-btn:focus-visible { outline: 2px solid #f7ecd9; outline-offset: 4px; }
     .tree-btn::after {
@@ -507,7 +533,7 @@
       color: #f7ecd9;
       font-family: 'Vrdznagir', 'Noto Serif Armenian', serif;
       font-weight: 400;
-      font-size: 9.6cqw;
+      font-size: calc(var(--u) * 9.6);
       line-height: 1.02;
       text-shadow: 0 0 18px rgba(247, 236, 217, 0.35), 0 2px 8px rgba(0, 0, 0, 0.35);
       opacity: 0;
@@ -555,8 +581,9 @@
     .ticker {
       position: relative;
       z-index: 2;
+      width: 100%;
       overflow: hidden;
-      padding: clamp(16px, 2.6vh, 26px) 0;
+      padding: calc(var(--u) * 4.5) 0;
       background: linear-gradient(180deg, #3b0a08 0%, #4a0008 50%, #3b0a08 100%);
       border-top: 1px solid rgba(217, 185, 122, 0.55);
       border-bottom: 1px solid rgba(217, 185, 122, 0.55);
@@ -580,7 +607,7 @@
       white-space: nowrap;
       font-family: 'Vrdznagir', 'Noto Serif Armenian', serif;
       font-weight: 400;
-      font-size: clamp(22px, 3.6vw, 34px);
+      font-size: clamp(20px, calc(var(--u) * 5.6), 34px);
       letter-spacing: 0.03em;
       color: #f0dcb4;
       text-shadow: 0 0 14px rgba(232, 207, 152, 0.35);
@@ -594,7 +621,7 @@
       flex: none;
       width: 7px;
       height: 7px;
-      margin: 0 clamp(22px, 4vw, 44px);
+      margin: 0 clamp(20px, calc(var(--u) * 6), 44px);
       transform: rotate(45deg);
       background: #e8cf98;
       box-shadow: 0 0 10px 2px rgba(232, 207, 152, 0.65);
@@ -611,33 +638,33 @@
     .form-section {
       z-index: 1;
       height: auto;
-      min-height: 100vh;
-      min-height: 100svh;
+      min-height: var(--h);
       overflow: hidden;
       background-color: #fdf6e0;
       color: #4a0e10;
     }
     .form-section.locked { display: none; }
-    .form-section .garland { bottom: -50vh; bottom: -50svh; }
+    .form-section .garland { bottom: calc(var(--u) * -86); }
     .tree-section.sealed { overflow: hidden; }
+
     .form-wrap {
-      width: min(560px, 100%);
+      width: 100%;
       margin: 0 auto;
-      padding: clamp(110px, 22vh, 220px) 24px clamp(120px, 24vh, 240px);
+      padding: calc(var(--u) * 24) calc(var(--u) * 7) calc(var(--u) * 30);
       box-sizing: border-box;
     }
 
     .form-title {
-      margin: 0 0 clamp(28px, 5vh, 44px);
+      margin: 0 0 calc(var(--u) * 9);
       text-align: center;
       color: #5a0f12;
       font-family: 'Vrdznagir', 'Noto Serif Armenian', serif;
       font-weight: 400;
-      font-size: clamp(38px, 9vw, 58px);
+      font-size: calc(var(--u) * 10.5);
       letter-spacing: 0.02em;
       text-transform: uppercase;
       line-height: 1.05;
-      white-space: nowrap;
+      white-space: normal;
     }
     .form-title .drop {
       font-family: 'Vrdznagir', 'Noto Serif Armenian', serif;
@@ -649,14 +676,14 @@
       margin-right: -0.02em;
     }
 
-    .field { margin: 0 0 clamp(30px, 5vh, 44px); padding: 0; border: 0; min-width: 0; }
+    .field { margin: 0 0 calc(var(--u) * 8); padding: 0; border: 0; min-width: 0; }
     .field-label {
       display: block;
       padding: 0;
-      margin: 0 0 18px;
+      margin: 0 0 calc(var(--u) * 4);
       font-family: 'Vrdznagir', 'Noto Serif Armenian', serif;
       font-weight: 400;
-      font-size: clamp(20px, 5vw, 24px);
+      font-size: clamp(16px, calc(var(--u) * 5.2), 26px);
       color: #4a0e10;
     }
 
@@ -664,14 +691,15 @@
       display: block;
       width: 100%;
       box-sizing: border-box;
-      padding: 18px 22px;
+      padding: calc(var(--u) * 4) calc(var(--u) * 5);
       border: 2px solid #4a0e10;
       border-radius: 0;
       background: transparent;
       color: #4a0e10;
       font-family: 'Vrdznagir', 'Noto Serif Armenian', serif;
       font-weight: 400;
-      font-size: clamp(18px, 4.6vw, 22px);
+      /* 16px+ — iOS-ը չի մեծացնի էջը input-ին կենտրոնանալիս */
+      font-size: clamp(16px, calc(var(--u) * 4.6), 22px);
       outline: none;
       -webkit-appearance: none;
       appearance: none;
@@ -682,12 +710,12 @@
     .choice {
       display: flex;
       align-items: center;
-      gap: 18px;
-      margin: 0 0 clamp(12px, 2vh, 18px);
+      gap: calc(var(--u) * 4);
+      margin: 0 0 calc(var(--u) * 3);
       cursor: pointer;
       font-family: 'Vrdznagir', 'Noto Serif Armenian', serif;
       font-weight: 400;
-      font-size: clamp(18px, 4.6vw, 22px);
+      font-size: clamp(15px, calc(var(--u) * 4.6), 22px);
       color: #5a1a1c;
       -webkit-tap-highlight-color: transparent;
     }
@@ -695,8 +723,10 @@
       -webkit-appearance: none;
       appearance: none;
       flex: none;
-      width: 26px;
-      height: 26px;
+      width: calc(var(--u) * 6.4);
+      height: calc(var(--u) * 6.4);
+      min-width: 22px;
+      min-height: 22px;
       margin: 0;
       border: 3px solid #8e6b5f;
       background: transparent;
@@ -718,25 +748,25 @@
     .choice input[type="checkbox"]:checked::after {
       content: "";
       position: absolute;
-      left: 6px; top: 1px;
-      width: 6px; height: 12px;
+      left: 50%; top: 46%;
+      width: 28%; height: 55%;
       border: solid #7a1218;
       border-width: 0 3px 3px 0;
-      transform: rotate(45deg);
+      transform: translate(-50%, -50%) rotate(45deg);
     }
 
     .submit-btn {
       display: block;
       width: 100%;
-      margin-top: clamp(8px, 2vh, 16px);
-      padding: 18px 24px;
+      margin-top: calc(var(--u) * 3);
+      padding: calc(var(--u) * 4) calc(var(--u) * 5);
       border: 0;
       border-radius: 999px;
       background: #7a1218;
       color: #fdf6e0;
       font-family: 'Vrdznagir', 'Noto Serif Armenian', serif;
       font-weight: 400;
-      font-size: clamp(22px, 5vw, 28px);
+      font-size: clamp(18px, calc(var(--u) * 5.4), 28px);
       letter-spacing: 0.04em;
       text-transform: uppercase;
       cursor: pointer;
@@ -751,16 +781,16 @@
       min-height: 1.4em;
       text-align: center;
       font-family: 'Vrdznagir', 'Noto Serif Armenian', serif;
-      font-size: 18px;
+      font-size: clamp(14px, calc(var(--u) * 4.2), 18px);
       color: #8a1c20;
     }
     .thanks {
       display: none;
-      padding: clamp(40px, 10vh, 90px) 0;
+      padding: calc(var(--u) * 12) 0;
       text-align: center;
       font-family: 'Vrdznagir', 'Noto Serif Armenian', serif;
       font-weight: 400;
-      font-size: clamp(28px, 7vw, 40px);
+      font-size: clamp(24px, calc(var(--u) * 7.5), 40px);
       line-height: 1.35;
       color: #5a0f12;
     }
@@ -768,6 +798,7 @@
     .form-wrap.sent .thanks { display: block; }
 
     @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
       .anim { animation: none; opacity: 1; }
       .bulb { animation: none; opacity: .9; }
       .box-closed, .box-open { transition: none; }
@@ -778,86 +809,6 @@
       .reg-msg.hide { animation: none; opacity: 0; visibility: hidden; }
       .reg-msg .arrow { animation: none; }
     }
-
-    /* =========================================================
-       ՌԵՍՊՈՆՍԻՎ — մոբայլի սյուն + չափեր սյան լայնությամբ
-       (պետք է մնա ամենավերջում, որ գերակայի)
-       ========================================================= */
-    html { background-color: #3b0a08; }
-
-    .section {
-      width: min(100%, calc(100svh * 0.5813));
-      margin-left: auto;
-      margin-right: auto;
-      container-type: inline-size;
-      /* ուղղահայաց թողնում է դուրս ցցվել (ճյուղերի անցումը), կողքերից կտրում է */
-      clip-path: inset(-100vh 0 -100vh 0);
-    }
-    .ticker { width: 100%; }
-
-    /* ---------- բաժին 1 ---------- */
-    .content { width: 88%; }
-    .title {
-      font-size: 5.2cqw;
-      white-space: normal;
-      text-wrap: balance;
-    }
-    .text {
-      max-width: 100%;
-      font-size: 4.1cqw;
-      line-height: 1.5;
-    }
-    .text p + p { margin-top: 4cqw; }
-    .divider { margin: 5cqw 0; }
-
-    .gift { left: -15%; width: 105%; }
-    .date { right: 24%; bottom: 18%; }
-    .date-number { font-size: 23cqw; }
-    .num-5 { transform: translateY(5cqw); margin-left: -3cqw; }
-    .date-month { font-size: 5.6cqw; margin-top: 3.5cqw; }
-
-    /* ---------- բաժին 2 ---------- */
-    .location .loc-title { font-size: 11cqw; white-space: normal; }
-    .loc-bottom { padding: 0 6%; }
-    .map-btn { font-size: 5cqw; padding: 4cqw 10cqw; border-radius: 3.5cqw; }
-    .venue   { font-size: 5cqw; margin-top: 5cqw; }
-    .address { font-size: 4.6cqw; margin-top: 1.5cqw; }
-
-    /* ---------- բաժին 3 ---------- */
-    .event .time  { font-size: 10.5cqw; }
-    .event .label { font-size: 5.6cqw; margin-top: 1.5cqw; }
-
-    /* ---------- բաժին 5 — հարցաթերթ ---------- */
-    .form-wrap {
-      width: 100%;
-      padding: 24cqw 7cqw 30cqw;
-    }
-    .form-title {
-      font-size: 10.5cqw;
-      margin-bottom: 9cqw;
-      white-space: normal;
-    }
-    .field { margin-bottom: 8cqw; }
-    .field-label {
-      font-size: clamp(16px, 5.2cqw, 26px);
-      margin-bottom: 4cqw;
-    }
-    .text-input {
-      font-size: clamp(15px, 4.6cqw, 22px);
-      padding: 4cqw 5cqw;
-    }
-    .choice {
-      font-size: clamp(15px, 4.6cqw, 22px);
-      gap: 4cqw;
-      margin-bottom: 3cqw;
-    }
-    .choice input { width: 6.4cqw; height: 6.4cqw; min-width: 22px; min-height: 22px; }
-    .submit-btn {
-      font-size: clamp(18px, 5.4cqw, 28px);
-      padding: 4cqw 5cqw;
-    }
-    .form-note  { font-size: clamp(14px, 4.2cqw, 18px); }
-    .thanks     { font-size: clamp(24px, 7.5cqw, 40px); }
   </style>
 </head>
 <body>
@@ -1282,12 +1233,15 @@
       function buildAll() { boxes.forEach(function (b, i) { build(b, i); }); }
       window.rebuildGarlandLights = buildAll;
 
-      var img = document.querySelector('.garland img');
-      if (img && !img.complete) img.addEventListener('load', buildAll);
+      /* ճյուղի նկարը բեռնվելուց հետո լամպիկները վերակառուցվում են */
+      document.querySelectorAll('.garland img').forEach(function (im) {
+        if (!im.complete) im.addEventListener('load', buildAll);
+      });
       buildAll();
 
       var t;
       window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(buildAll, 200); });
+      window.addEventListener('orientationchange', function () { clearTimeout(t); t = setTimeout(buildAll, 350); });
     })();
   </script>
 
@@ -1377,6 +1331,7 @@
 
       var t;
       window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(build, 200); });
+      window.addEventListener('orientationchange', function () { clearTimeout(t); t = setTimeout(build, 350); });
     })();
   </script>
 
@@ -1386,7 +1341,7 @@
 
       var canvas = document.getElementById('snow');
       var ctx = canvas.getContext('2d');
-      var W, H, dpr, flakes = [];
+      var W, H, dpr, flakes = [], running = true;
 
       var DENSITY = 0.00009;
       var MAX     = 220;
@@ -1407,16 +1362,19 @@
       }
 
       function resize() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        /* թույլ սարքերի համար՝ ավելի փոքր DPR և ավելի քիչ փաթիլ */
+        var small = Math.min(window.innerWidth, window.innerHeight) < 600;
+        dpr = small ? 1 : Math.min(window.devicePixelRatio || 1, 2);
         W = window.innerWidth; H = window.innerHeight;
         canvas.width = W * dpr; canvas.height = H * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        var n = Math.min(MAX, Math.round(W * H * DENSITY));
+        var n = Math.min(small ? 90 : MAX, Math.round(W * H * DENSITY));
         while (flakes.length < n) flakes.push(make(true));
         flakes.length = n;
       }
 
       function tick() {
+        if (!running) return;
         ctx.clearRect(0, 0, W, H);
         for (var i = 0; i < flakes.length; i++) {
           var f = flakes[i];
@@ -1430,17 +1388,19 @@
             continue;
           }
 
-          var g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
-          g.addColorStop(0, 'rgba(255,255,255,' + f.a + ')');
-          g.addColorStop(0.55, 'rgba(255,255,255,' + (f.a * 0.8) + ')');
-          g.addColorStop(1, 'rgba(255,255,255,0)');
-          ctx.fillStyle = g;
+          /* պարզ լցված շրջան՝ gradient-ից շատ ավելի թեթև է */
+          ctx.fillStyle = 'rgba(255,255,255,' + (f.a * 0.9).toFixed(2) + ')';
           ctx.beginPath();
           ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
           ctx.fill();
         }
         requestAnimationFrame(tick);
       }
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) { running = false; }
+        else if (!running) { running = true; requestAnimationFrame(tick); }
+      });
 
       window.addEventListener('resize', resize);
       resize();
@@ -1459,7 +1419,7 @@
         entries.forEach(function (e) {
           if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); }
         });
-      }, { threshold: 0.35 });
+      }, { threshold: 0.2 });
       els.forEach(function (el) { io.observe(el); });
     })();
   </script>
