@@ -24,13 +24,20 @@
       font-style: normal;
       font-display: swap;
     }
+
+    /* =========================================================
+       ARTI REGULAR ՖՈՆՏ — վերնագրերի համար
+       Ֆայլերը դիր fonts/ պանակում՝ Arti-Regular.woff2 / .woff / .ttf
+       ========================================================= */
     @font-face {
-      font-family: 'Vrdznagir';
-      src: url('fonts/Vrdznagir-Bold.woff2') format('woff2'),
-           url('fonts/Vrdznagir-Bold.woff')  format('woff'),
-           url('fonts/Vrdznagir-Bold.ttf')   format('truetype'),
-           url('fonts/Vrdznagir-Bold.otf')   format('opentype');
-      font-weight: 700;
+      font-family: 'Arti';
+      src: local('Arti Regular'),
+           local('Arti'),
+           url('Arti-Regular.woff2') format('woff2'),
+           url('fonts/Arti-Regular.woff')  format('woff'),
+           url('Arti-Regular.ttf')   format('truetype'),
+           url('Arti-Regular.otf')   format('opentype');
+      font-weight: 400;
       font-style: normal;
       font-display: swap;
     }
@@ -99,7 +106,7 @@
 
     .title {
       margin: 0;
-      font-family: 'Vrdznagir', 'Noto Serif Armenian', serif;
+      font-family: 'Arti', 'Vrdznagir', 'Noto Serif Armenian', serif;
       font-weight: 400;
       font-size: calc(var(--u) * 5.2);
       letter-spacing: 0.04em;
@@ -110,7 +117,7 @@
     }
 
     .title .drop {
-      font-family: 'Vrdznagir', 'Noto Serif Armenian', serif;
+      font-family: 'Arti', 'Vrdznagir', 'Noto Serif Armenian', serif;
       font-size: 1.6em;
       font-weight: 400;
       text-transform: none;
@@ -220,6 +227,12 @@
       .hero .garland,
       .location .garland,
       .tree-section .garland { bottom: -40%; }
+
+      /* Դեկտեմբերի 25 — մի քիչ աջ ու ներքև */
+      .hero .date {
+        right: 18%;
+        bottom: 14%;
+      }
     }
 
     /* ---------- լամպիկներ ---------- */
@@ -264,7 +277,7 @@
       margin: 0;
       text-align: center;
       color: #f6ead6;
-      font-family: 'Vrdznagir', 'Noto Serif Armenian', serif;
+      font-family: 'Arti', 'Vrdznagir', 'Noto Serif Armenian', serif;
       font-weight: 400;
       font-size: calc(var(--u) * 11);
       letter-spacing: 0.02em;
@@ -273,7 +286,7 @@
       line-height: 1.05;
     }
     .location .loc-title .drop {
-      font-family: 'Vrdznagir', 'Noto Serif Armenian', serif;
+      font-family: 'Arti', 'Vrdznagir', 'Noto Serif Armenian', serif;
       font-size: 1.6em;
       font-weight: 400;
       text-transform: none;
@@ -664,7 +677,7 @@
       margin: 0 0 calc(var(--u) * 9);
       text-align: center;
       color: #5a0f12;
-      font-family: 'Vrdznagir', 'Noto Serif Armenian', serif;
+      font-family: 'Arti', 'Vrdznagir', 'Noto Serif Armenian', serif;
       font-weight: 400;
       font-size: calc(var(--u) * 10.5);
       letter-spacing: 0.02em;
@@ -673,7 +686,7 @@
       white-space: normal;
     }
     .form-title .drop {
-      font-family: 'Vrdznagir', 'Noto Serif Armenian', serif;
+      font-family: 'Arti', 'Vrdznagir', 'Noto Serif Armenian', serif;
       font-size: 1.6em;
       font-weight: 400;
       text-transform: none;
