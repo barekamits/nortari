@@ -808,10 +808,16 @@
     }
 
     /* =========================================================
-       ՄՈԲԱՅԼԻ ՖԻՔՍ — ՎԵՐՋՈՒՄ, ՈՐ ՉՎԵՐԱԳՐՎԻ ՆԱԽՈՐԴ ԿԱՆՈՆՆԵՐԻ ԿՈՂՄԻՑ
-       ։ Ճյուղը ուղարկելու կոճակից անմիջապես հետո, առանց ներքևի ազատ տարածության։
+       ՄՈԲԱՅԼԻ ՖԻՔՍ — ՊԵՏՔ Է ԼԻՆԻ ՎԵՐՋՈՒՄ
+       Կոճակ → ճյուղ և ճյուղից հետո եղած բացերի կրճատում
        ========================================================= */
     @media (max-width: 600px) {
+      /* ↓↓↓ կարգավորվող արժեքներ ↓↓↓ */
+      .form-section {
+        --gap-top: -8;      /* կոճակ → ճյուղ. ավելի բացասական = ավելի մոտ */
+        --gap-bottom: -10;  /* ճյուղից հետո. ավելի բացասական = ավելի քիչ տարածք */
+      }
+
       .form-section {
         display: block !important;
         min-height: 0 !important;
@@ -821,13 +827,20 @@
         padding-bottom: 0 !important;
         margin-bottom: 0 !important;
       }
+      .form-wrap .submit-btn { margin-bottom: 0 !important; }
+      .form-note {
+        margin: 0 !important;
+        min-height: 0 !important;
+      }
+      .form-wrap.sent .thanks { padding-bottom: 0 !important; }
+
       .form-section .garland {
         position: relative !important;
         left: auto !important;
         bottom: auto !important;
         top: auto !important;
-        margin-top: 0 !important;
-        margin-bottom: 0 !important;
+        margin-top: calc(var(--u) * var(--gap-top)) !important;
+        margin-bottom: calc(var(--u) * var(--gap-bottom)) !important;
         margin-left: -20% !important;
         width: 140% !important;
         display: block !important;
@@ -845,13 +858,6 @@
       .form-section .garland .lights {
         position: absolute !important;
         inset: 0 !important;
-      }
-      .form-note {
-        margin-bottom: 0 !important;
-        min-height: 0 !important;
-      }
-      .form-wrap.sent .thanks {
-        padding-bottom: 0 !important;
       }
     }
   </style>
