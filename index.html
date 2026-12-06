@@ -629,16 +629,25 @@
       color: #4a0e10;
     }
     .form-section.locked { display: none !important; }
-    /* Հարցաթերթի ամենավերջում՝ ճյուղը հոսքի մեջ է, բաժինն ավարտվում է հենց ճյուղի ներքևի եզրին՝ առանց ազատ տարածքի */
-    .form-section { display: flex; flex-direction: column; }
-    .form-section .garland {
+    /* Վերջին ճյուղ (.garland-final) — առանձին կլաս միայն հարցաթերթի ներքևի դեկորի համար */
+    .form-section { display: flex; flex-direction: column; min-height: 0; }
+    .form-section .garland-final {
+      /* ↓↓↓ կարգավորվող արժեքներ (բացասական = ավելի մոտ կոճակին) ↓↓↓ */
+      --final-up: -8;       /* ճյուղը վերև՝ դեպի «Ուղարկել» կոճակը */
+      --final-bottom: -8;   /* ճյուղից հետո ազատ տարածքի կրճատում */
+
       position: relative;
       left: auto;
+      top: auto;
       bottom: auto;
       width: 140%;
       margin-left: -20%;
-      margin-top: auto;
+      margin-top: calc(var(--u) * var(--final-up));
+      margin-bottom: calc(var(--u) * var(--final-bottom));
+      z-index: 1;
       flex: none;
+      line-height: 0;
+      font-size: 0;
     }
     .tree-section.sealed { overflow: hidden; }
 
@@ -646,7 +655,7 @@
       width: 100%;
       margin: 0 auto;
       /* ներքևում ավելի շատ տեղ՝ դեկորի համար */
-      padding: calc(var(--u) * 24) calc(var(--u) * 7) calc(var(--u) * 8);
+      padding: calc(var(--u) * 24) calc(var(--u) * 7) 0;
       box-sizing: border-box;
       position: relative;
       z-index: 2;
@@ -774,8 +783,8 @@
     .submit-btn:disabled { opacity: .6; cursor: default; transform: none; }
 
     .form-note {
-      margin: 14px 0 0;
-      min-height: 1.4em;
+      margin: 8px 0 0;
+      min-height: 0;
       text-align: center;
       font-family: 'Vrdznagir', 'Noto Serif Armenian', serif;
       font-size: clamp(14px, calc(var(--u) * 4.2), 18px);
@@ -808,58 +817,14 @@
     }
 
     /* =========================================================
-       ՄՈԲԱՅԼԻ ՖԻՔՍ — ՊԵՏՔ Է ԼԻՆԻ ՎԵՐՋՈՒՄ
-       Կոճակ → ճյուղ և ճյուղից հետո եղած բացերի կրճատում
+       ՄՈԲԱՅԼ — միայն վերջին ճյուղի (.garland-final) արժեքներն են
        ========================================================= */
     @media (max-width: 600px) {
-      /* ↓↓↓ կարգավորվող արժեքներ ↓↓↓ */
-      .form-section {
-        --gap-top: -6;      /* կոճակ → ճյուղ. ավելի բացասական = ավելի մոտ */
-        --gap-bottom: -8;   /* ճյուղից հետո. ավելի բացասական = ավելի քիչ տարածք */
+      .form-section .garland-final {
+        --final-up: -14;      /* ավելի բացասական = ճյուղը ավելի մոտ կոճակին */
+        --final-bottom: -10;  /* ավելի բացասական = ներքևում ավելի քիչ տարածք */
       }
-
-      .form-section:not(.locked) {
-        display: block !important;
-        min-height: 0 !important;
-        height: auto !important;
-      }
-      .form-wrap {
-        padding-bottom: 0 !important;
-        margin-bottom: 0 !important;
-      }
-      .form-wrap .submit-btn { margin-bottom: 0 !important; }
-      .form-note {
-        margin: 0 !important;
-        min-height: 0 !important;
-      }
-      .form-wrap.sent .thanks { padding-bottom: 0 !important; }
-
-      .form-section .garland {
-        position: relative !important;
-        left: auto !important;
-        bottom: auto !important;
-        top: auto !important;
-        margin-top: calc(var(--u) * var(--gap-top)) !important;
-        margin-bottom: calc(var(--u) * var(--gap-bottom)) !important;
-        margin-left: -20% !important;
-        width: 140% !important;
-        z-index: 1 !important;
-        display: block !important;
-        flex: none !important;
-        line-height: 0 !important;
-        font-size: 0 !important;
-      }
-      .form-section .garland img {
-        display: block !important;
-        width: 100% !important;
-        height: auto !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
-      .form-section .garland .lights {
-        position: absolute !important;
-        inset: 0 !important;
-      }
+      .form-wrap.sent .thanks { padding-bottom: 0; }
     }
   </style>
 </head>
@@ -1001,7 +966,7 @@
       <div class="thanks" id="thanks">Շնորհակալություն<br>Ձեր պատասխանը ստացված է<br>Սպասում ենք ձեզ դեկտեմբերի 25-ին</div>
     </div>
 
-    <div class="deco garland anim" style="--t:.2s">
+    <div class="deco garland garland-final anim" style="--t:.2s">
       <img src="https://uploads.onecompiler.io/43gpeysj6/1795630469250/branch.png" alt="">
       <div class="lights"></div>
     </div>
