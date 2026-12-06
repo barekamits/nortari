@@ -628,7 +628,7 @@
       background-color: #fdf6e0;
       color: #4a0e10;
     }
-    .form-section.locked { display: none; }
+    .form-section.locked { display: none !important; }
     /* Հարցաթերթի ամենավերջում՝ ճյուղը հոսքի մեջ է, բաժինն ավարտվում է հենց ճյուղի ներքևի եզրին՝ առանց ազատ տարածքի */
     .form-section { display: flex; flex-direction: column; }
     .form-section .garland {
@@ -814,11 +814,11 @@
     @media (max-width: 600px) {
       /* ↓↓↓ կարգավորվող արժեքներ ↓↓↓ */
       .form-section {
-        --gap-top: -8;      /* կոճակ → ճյուղ. ավելի բացասական = ավելի մոտ */
-        --gap-bottom: -10;  /* ճյուղից հետո. ավելի բացասական = ավելի քիչ տարածք */
+        --gap-top: -6;      /* կոճակ → ճյուղ. ավելի բացասական = ավելի մոտ */
+        --gap-bottom: -8;   /* ճյուղից հետո. ավելի բացասական = ավելի քիչ տարածք */
       }
 
-      .form-section {
+      .form-section:not(.locked) {
         display: block !important;
         min-height: 0 !important;
         height: auto !important;
@@ -843,6 +843,7 @@
         margin-bottom: calc(var(--u) * var(--gap-bottom)) !important;
         margin-left: -20% !important;
         width: 140% !important;
+        z-index: 1 !important;
         display: block !important;
         flex: none !important;
         line-height: 0 !important;
