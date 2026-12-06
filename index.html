@@ -204,9 +204,18 @@
       .tree-section .garland { bottom: -40%; }
 
       /* Դեկտեմբերի 25 — ավելի աջ ու ավելի ներքև */
+      /* Նվերների նկարը — մոբայլում դեպի ձախ */
+      .hero .gift { left: -25%; }
+
       .hero .date {
-        right: 11%;
+        right: 6%;
         bottom: 9%;
+      }
+
+      /* «Անցեք գրանցում» — մոբայլում ավելի վերև և փոքր */
+      .tree-section .reg-msg {
+        top: 78%;
+        font-size: calc(var(--u) * 7.4);
       }
     }
 
@@ -345,7 +354,7 @@
       display: block;
       font-family: 'Vrdznagir', 'Noto Serif Armenian', serif;
       font-weight: 400;
-      font-size: calc(var(--u) * 10.5);
+      font-size: calc(var(--u) * 10.5 - 5px);
       letter-spacing: 0.04em;
       line-height: 1;
     }
@@ -355,7 +364,7 @@
       max-width: 14em;
       font-family: 'Vrdznagir', 'Noto Serif Armenian', serif;
       font-weight: 400;
-      font-size: calc(var(--u) * 5.6);
+      font-size: calc(var(--u) * 5.6 - 5px);
       line-height: 1.2;
       text-wrap: balance;
     }
@@ -620,15 +629,24 @@
       color: #4a0e10;
     }
     .form-section.locked { display: none; }
-    /* Հարցաթերթի ամենավերջում՝ միայն ճյուղը։ Փոքրացրու թիվը՝ ճյուղն ավելի ներքև իջեցնելու համար (ավելի քիչ կերևա), մեծացրու՝ ավելի վեր բարձրացնելու համար */
-    .form-section .garland { bottom: calc(var(--u) * -30); }
+    /* Հարցաթերթի ամենավերջում՝ ճյուղը հոսքի մեջ է, բաժինն ավարտվում է հենց ճյուղի ներքևի եզրին՝ առանց ազատ տարածքի */
+    .form-section { display: flex; flex-direction: column; }
+    .form-section .garland {
+      position: relative;
+      left: auto;
+      bottom: auto;
+      width: 140%;
+      margin-left: -20%;
+      margin-top: auto;
+      flex: none;
+    }
     .tree-section.sealed { overflow: hidden; }
 
     .form-wrap {
       width: 100%;
       margin: 0 auto;
       /* ներքևում ավելի շատ տեղ՝ դեկորի համար */
-      padding: calc(var(--u) * 24) calc(var(--u) * 7) calc(var(--u) * 50);
+      padding: calc(var(--u) * 24) calc(var(--u) * 7) calc(var(--u) * 8);
       box-sizing: border-box;
       position: relative;
       z-index: 2;
@@ -829,9 +847,9 @@
     <div class="loc-bottom">
       <a class="map-btn anim" style="--t:.9s"
          href="https://yandex.ru/maps/?text=Санкт-Петербург, Английская набережная, 21"
-         target="_blank" rel="noopener">Բացել քարտեզը</a>
-      <p class="venue anim" style="--t:1.4s">Բանկետային սրահ «Զոլոտո»</p>
-      <p class="address anim" style="--t:1.8s">Սանկտ Պետերբուրգ, Անգլիական առափնյակ, 21</p>
+         target="_blank" rel="noopener">Տեսնել քարտեզը</a>
+      <p class="venue anim" style="--t:1.4s"> Joy Hall</p>
+      <p class="address anim" style="--t:1.8s">Արգավանդ, Կարեն Դեմիրճյան 28</p>
     </div>
 
     <div class="deco garland anim" style="--t:.2s">
@@ -904,14 +922,12 @@
       <form id="rsvpForm" novalidate>
         <div class="field anim" style="--t:.5s">
           <label class="field-label" for="guestName">Անուն և ազգանուն</label>
-          <input class="text-input" id="guestName" name="name" type="text" placeholder="Մուտքագրեք անունը և ազգանունը" autocomplete="name" required>
+          <input class="text-input" id="guestName" name="name" type="text" placeholder="" autocomplete="name" required>
         </div>
 
         <fieldset class="field anim" style="--t:.8s">
           <legend class="field-label">Կկարողանա՞ք ներկա գտնվել</legend>
           <label class="choice"><input type="radio" name="attend" value="իհարկե, այո"><span>իհարկե, այո</span></label>
-          <label class="choice"><input type="radio" name="attend" value="այո, կլինեմ +1"><span>այո, կլինեմ +1</span></label>
-          <label class="choice"><input type="radio" name="attend" value="դեռ չեմ կարող ասել"><span>դեռ չեմ կարող ասել</span></label>
           <label class="choice"><input type="radio" name="attend" value="ցավոք, ոչ"><span>ցավոք, ոչ</span></label>
         </fieldset>
 
